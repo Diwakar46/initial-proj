@@ -19,6 +19,14 @@ import '../../features/auth/domain/i_auth_controller/i_auth_controller.dart'
 import '../../features/auth/domain/i_auth_repository/i_auth_repository.dart'
     as _i97;
 import '../../features/auth/presentation/bloc/auth_bloc.dart' as _i797;
+import '../../features/scanning/data/request/scanning_repository_request.dart'
+    as _i844;
+import '../../features/scanning/domain/i_scanning_controller/i_scanning_controller.dart'
+    as _i1019;
+import '../../features/scanning/domain/i_scanning_repository/i_scanning_repository.dart'
+    as _i1066;
+import '../../features/scanning/presentation/cubit/scanning_cubit.dart'
+    as _i679;
 import '../config/app_config.dart' as _i650;
 import '../config/fetch_config.dart' as _i113;
 import '../routes/auth_guard.dart' as _i653;
@@ -39,6 +47,9 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i650.AppConfig>(() => _i650.AppConfig());
+    gh.factory<_i1066.IScanningRepository>(
+      () => _i844.ScanningRepositoryRequest(),
+    );
     gh.factory<_i697.ISessionManager>(() => _i432.SessionManager());
     gh.factory<_i653.AuthGuard>(
       () => _i653.AuthGuard(gh<_i697.ISessionManager>()),
@@ -48,6 +59,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i697.ISessionManager>(),
         gh<_i650.AppConfig>(),
       ),
+    );
+    gh.factory<_i1019.IScanningController>(
+      () => _i1019.ScanningController(gh<_i1066.IScanningRepository>()),
+    );
+    gh.factory<_i679.ScanningCubit>(
+      () => _i679.ScanningCubit(gh<_i1019.IScanningController>()),
     );
     gh.factory<_i519.AppFetchClient>(
       () => _i519.AppFetchClient(gh<_i113.AppFetchConfig>()),
